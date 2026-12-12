@@ -1,37 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A fast, offline-ready task manager with due dates, priorities, categories and subtasks." />
+    <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <title>Task Manager</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-</head>
-<body>
-    <div class="container">
-        <div class="containerElements">
-            <div class="header">
-                <h1>Task Manager</h1>
-                <p id="message">You can do it👍</p>
-                <div id="progressBar">
-                    <div id="progress"></div>
-                </div>
-            </div>
-            <div class="scoreCard">
-                <div class="number">
-                    <span id="taskCompleted">0</span>
-                    <span id="bar">/</span>
-                    <span id="totalTasks">0</span>
-                </div>
-            </div>
-        </div>
-        <form action="" id="taskForm" autocomplete="off">
-            <input type="text" id="taskInput" placeholder="Add a new task...">
-            <button type="submit" id="addButton">+</button>
-        </form>
-        <ul class="taskList">
-        </ul>
-    </div>
-    <script src="script.js"></script>
-</body>
+    <script>
+      // Apply the saved theme before first paint so there is no flash.
+      try {
+        var t = JSON.parse(localStorage.getItem("tm.theme"));
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
